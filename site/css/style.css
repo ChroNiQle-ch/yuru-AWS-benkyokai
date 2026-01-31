@@ -1,0 +1,5 @@
+/* 最小スタイル */
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"ヒラギノ角ゴ ProN W3",Meiryo,sans-serif;margin:0;padding:2rem;background:#f7fafc;color:#0f172a}
+main{max-width:720px;margin:0 auto}
+h1{color:#0b5}
+button{padding:.5rem 1rem;border-radius:6px;border:0;background:#2563eb;color:#fff;cursor:pointer}

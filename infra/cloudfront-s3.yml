@@ -1,0 +1,29 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  S3 と CloudFront を使った静的サイトの最小構成の雛形（要調整）。
+Parameters:
+  BucketName:
+    Type: String
+    Description: S3 バケット名
+Resources:
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      AccessControl: Private
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action: 's3:GetObject'
+            Resource: !Sub arn:aws:s3:::${BucketName}/*
+  # 注意: セキュリティ上は CloudFront Origin Access Identity (OAI) を使い、S3 をプライベートにして CloudFront 経由で配信することを推奨します。
+Outputs:
+  BucketName:
+    Value: !Ref SiteBucket
+    Export:
+      Name: !Sub "${AWS::StackName}-BucketName"
